@@ -1,0 +1,32 @@
+#ifndef NETPIDTOP_VERSION_H
+#define NETPIDTOP_VERSION_H
+
+/**
+ * @file version.h
+ * @brief The version of netpidtop, as macros.
+ *
+ * Generated from cmake/version.h.in with the version given to project()
+ * in CMakeLists.txt: do not edit the generated file.
+ */
+
+#define NETPIDTOP_VERSION_MAJOR @PROJECT_VERSION_MAJOR@  ///< M of M.m.p.
+#define NETPIDTOP_VERSION_MINOR @PROJECT_VERSION_MINOR@  ///< m of M.m.p.
+#define NETPIDTOP_VERSION_BUGFIX @PROJECT_VERSION_PATCH@ ///< p of M.m.p.
+
+/// @brief A suffix such as "-rc1"; empty for a release.
+#define NETPIDTOP_VERSION_STATUS ""
+
+/// @brief Format M.m.p-s.
+#define NETPIDTOP_VERSION_STR "@PROJECT_VERSION@" NETPIDTOP_VERSION_STATUS
+
+/// @brief `NETPIDTOP_VERSION_HEX >= NETPIDTOP_VERSION_CHECK(0, 37, 3)`.
+#define NETPIDTOP_VERSION_CHECK(major, minor, bugfix) \
+	(((major) << 16) | ((minor) << 8) | (bugfix))
+
+/// @brief The current version, for comparisons.
+#define NETPIDTOP_VERSION_HEX                            \
+	NETPIDTOP_VERSION_CHECK(NETPIDTOP_VERSION_MAJOR, \
+				NETPIDTOP_VERSION_MINOR, \
+				NETPIDTOP_VERSION_BUGFIX)
+
+#endif // NETPIDTOP_VERSION_H
