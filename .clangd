@@ -1,0 +1,3 @@
+# clangd only looks for build/compile_commands.json, not build/<preset>/.
+CompileFlags:
+  CompilationDatabase: build/dev

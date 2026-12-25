@@ -1,0 +1,58 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "NETPIDTOP_BUILD_TESTS": "ON",
+        "NETPIDTOP_WERROR": "ON"
+      }
+    },
+    { "name": "dev",       "inherits": "base", "displayName": "Debug, native compiler" },
+    { "name": "dev-clang", "inherits": "base", "displayName": "Debug, Clang",
+      "cacheVariables": { "CMAKE_C_COMPILER": "clang" } },
+    { "name": "asan",      "inherits": "base", "displayName": "Debug, ASan + UBSan",
+      "cacheVariables": { "NETPIDTOP_SANITIZE": "address,undefined" } },
+    { "name": "coverage",  "inherits": "base", "displayName": "Debug, coverage",
+      "cacheVariables": { "NETPIDTOP_COVERAGE": "ON" } },
+    { "name": "release",   "inherits": "base", "displayName": "Release, hardened",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } }
+  ],
+  "buildPresets": [
+    { "name": "dev",       "configurePreset": "dev" },
+    { "name": "dev-clang", "configurePreset": "dev-clang" },
+    { "name": "asan",      "configurePreset": "asan" },
+    { "name": "coverage",  "configurePreset": "coverage" },
+    { "name": "release",   "configurePreset": "release" }
+  ],
+  "testPresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error" }
+    },
+    { "name": "dev",       "inherits": "base", "configurePreset": "dev" },
+    { "name": "dev-clang", "inherits": "base", "configurePreset": "dev-clang" },
+    { "name": "asan",      "inherits": "base", "configurePreset": "asan",
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:detect_stack_use_after_return=1:strict_string_checks=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1"
+      } },
+    { "name": "coverage",  "inherits": "base", "configurePreset": "coverage" },
+    { "name": "release",   "inherits": "base", "configurePreset": "release" }
+  ],
+  "workflowPresets": [
+    { "name": "dev",       "steps": [ { "type": "configure", "name": "dev" },       { "type": "build", "name": "dev" },       { "type": "test", "name": "dev" } ] },
+    { "name": "dev-clang", "steps": [ { "type": "configure", "name": "dev-clang" }, { "type": "build", "name": "dev-clang" }, { "type": "test", "name": "dev-clang" } ] },
+    { "name": "asan",      "steps": [ { "type": "configure", "name": "asan" },      { "type": "build", "name": "asan" },      { "type": "test", "name": "asan" } ] },
+    { "name": "coverage",  "steps": [ { "type": "configure", "name": "coverage" },  { "type": "build", "name": "coverage" },  { "type": "test", "name": "coverage" } ] },
+    { "name": "release",   "steps": [ { "type": "configure", "name": "release" },   { "type": "build", "name": "release" },   { "type": "test", "name": "release" } ] }
+  ]
+}

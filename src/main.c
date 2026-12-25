@@ -1,7 +1,7 @@
-#include "common.h"
-#include "network.h"
-#include "process.h"
-#include "ui.h"
+#include "core/common.h"
+#include "core/network.h"
+#include "core/process.h"
+#include "ui/ui.h"
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>

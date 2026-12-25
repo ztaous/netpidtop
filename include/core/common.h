@@ -1,5 +1,5 @@
-#ifndef COMMON_H
-#define COMMON_H
+#ifndef NETPIDTOP_CORE_COMMON_H
+#define NETPIDTOP_CORE_COMMON_H
 
 #include <stdint.h>
 #include <sys/types.h>
@@ -29,4 +29,4 @@ void addr_to_string(uint32_t addr, uint16_t port, char *buf, size_t size);
 const char *state_to_string(uint8_t state);
 void print_connection(connection_t *conn);
 
-#endif // COMMON_H
+#endif // NETPIDTOP_CORE_COMMON_H

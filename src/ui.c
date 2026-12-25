@@ -1,5 +1,5 @@
-#include "ui.h"
-#include "process.h"
+#include "ui/ui.h"
+#include "core/process.h"
 #include <ncurses.h>
 #include <string.h>
 

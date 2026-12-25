@@ -1,5 +1,5 @@
-#include "common.h"
-#include "process.h"
+#include "core/common.h"
+#include "core/process.h"
 #include <arpa/inet.h>
 #include <stdio.h>
 #include <string.h>
